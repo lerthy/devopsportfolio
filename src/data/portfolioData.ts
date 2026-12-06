@@ -5,7 +5,6 @@ export interface ProjectCase {
   flow: string[] // sanitized architecture, left to right
   stack: string[]
   work: string[]
-  learned: string
   repo?: string // add GitHub URL when the sanitized/public repo exists
 }
 
@@ -23,7 +22,6 @@ export const projectCases: ProjectCase[] = [
       'Administered Windows Server on EC2 over RDP; automated configuration, deployment checks and validation with PowerShell.',
       'Validated app-to-database connectivity against RDS Custom for Microsoft SQL Server.',
     ],
-    learned: 'Phased migrations succeed on dependency mapping and validation checklists more than on tooling.',
   },
   {
     title: 'Disaster Recovery & Recovery Connectivity',
@@ -36,7 +34,6 @@ export const projectCases: ProjectCase[] = [
       'Kept file-service data replicated with EFS Replication and FSx for ONTAP SnapMirror.',
       'Validated recovery scenarios against the RTO/RPO targets.',
     ],
-    learned: 'A DR plan is only real once the recovery path has been exercised end to end.',
   },
   {
     title: 'Infrastructure as Code & CI/CD',
@@ -49,7 +46,6 @@ export const projectCases: ProjectCase[] = [
       'Pipelines for build, deployment and infrastructure validation, with automated infrastructure and security scanning.',
       'Cross-account access through IAM role assumption with scoped permissions.',
     ],
-    learned: 'Remote state, locking and scanning in the pipeline remove most "who changed this?" incidents.',
   },
   {
     title: 'Kubernetes & GitOps on EKS',
@@ -60,7 +56,6 @@ export const projectCases: ProjectCase[] = [
     work: [
       'Worked with workloads on EKS, GitOps-based deployment with Argo CD and node provisioning/scaling with Karpenter.',
     ],
-    learned: 'GitOps makes the repo the single source of truth for what is running.',
   },
   {
     title: 'Observability & Monitoring',
@@ -72,7 +67,6 @@ export const projectCases: ProjectCase[] = [
       'CloudWatch metrics, alarms and logs to monitor application and infrastructure health during migration and production troubleshooting.',
       'Grafana and Uptime Kuma dashboards on personal projects (TeamDashboardWeb).',
     ],
-    learned: 'Alarms are worth only as much as the runbook they point to.',
   },
 ]
 

@@ -65,7 +65,6 @@ export default function Projects() {
                             </span>
                           ))}
                         </div>
-                        <p className="text-sm italic text-slate-600 dark:text-slate-400">Learned: {p.learned}</p>
                         {p.repo && (
                           <a href={p.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-sm text-blue-600 dark:text-blue-400 hover:underline">
                             <Github className="w-4 h-4" />
