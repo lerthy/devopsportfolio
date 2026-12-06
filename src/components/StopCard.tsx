@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Calendar, MapPin, CheckCircle2, Code2, BookOpen, ExternalLink } from 'lucide-react'
-import { JourneyStop } from '@/data/journeyData'
+import { JourneyStop, getStopStatus, statusLabel } from '@/data/journeyData'
 
 interface StopCardProps {
   stop: JourneyStop | null
@@ -49,8 +49,8 @@ export default function StopCard({ stop, onClose }: StopCardProps) {
                   Stage Details
                 </div>
                 <div className="flex items-center gap-1 text-xs text-slate-400">
-                  <CheckCircle2 className="w-3 h-3 text-green-400" />
-                  <span>Completed</span>
+                  <CheckCircle2 className={`w-3 h-3 ${getStopStatus(stop) === 'completed' ? 'text-green-400' : getStopStatus(stop) === 'in-progress' ? 'text-[#FF9900]' : 'text-slate-500'}`} />
+                  <span>{statusLabel[getStopStatus(stop)]}</span>
                 </div>
               </div>
               <h2 className="text-2xl font-bold text-white mb-2 leading-tight">

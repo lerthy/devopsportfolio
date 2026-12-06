@@ -160,3 +160,15 @@ export const journeyStops: JourneyStop[] = [
   },
 ]
 
+
+export type StopStatus = 'completed' | 'in-progress' | 'upcoming'
+
+// Derived from the date so a stage can never say "Present" and "Completed" at once.
+export const getStopStatus = (stop: JourneyStop): StopStatus =>
+  stop.date?.includes('Present') ? 'in-progress' : stop.date?.includes('+') ? 'upcoming' : 'completed'
+
+export const statusLabel: Record<StopStatus, string> = {
+  completed: 'Completed',
+  'in-progress': 'In progress',
+  upcoming: 'Upcoming',
+}

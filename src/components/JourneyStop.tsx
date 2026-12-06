@@ -12,7 +12,7 @@ import {
   Circle,
   Clock,
 } from 'lucide-react'
-import { JourneyStop as JourneyStopType } from '@/data/journeyData'
+import { JourneyStop as JourneyStopType, getStopStatus, statusLabel } from '@/data/journeyData'
 
 interface JourneyStopProps {
   stop: JourneyStopType
@@ -32,15 +32,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   compass: Compass,
 }
 
-const stageStatus = (index: number, total: number, isCompleted: boolean) => {
-  // Last stage is always pending
-  if (index === total - 1) return 'pending'
-  // All completed stages are succeeded
-  if (isCompleted) return 'succeeded'
-  // This shouldn't happen with current logic, but keep as fallback
-  return 'in-progress'
-}
-
 export default function JourneyStop({
   stop,
   isActive,
@@ -50,7 +41,8 @@ export default function JourneyStop({
   totalStages,
 }: JourneyStopProps) {
   const IconComponent = iconMap[stop.icon] || Circle
-  const status = stageStatus(index, totalStages, isCompleted)
+  const stopStatus = getStopStatus(stop)
+  const status = ({ completed: 'succeeded', 'in-progress': 'in-progress', upcoming: 'pending' } as const)[stopStatus]
 
   const statusColors = {
     succeeded: 'bg-green-600 border-green-500',
@@ -111,6 +103,7 @@ export default function JourneyStop({
                   Stage {index + 1}
                 </div>
                 <div className="text-xs text-slate-500">{stop.date}</div>
+                <div className={`text-xs font-semibold ${status === 'succeeded' ? 'text-green-400' : status === 'in-progress' ? 'text-[#FF9900]' : 'text-slate-400'}`}>{statusLabel[stopStatus]}</div>
               </div>
             </div>
             <StatusIcon
