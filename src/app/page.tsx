@@ -1,5 +1,7 @@
 import Hero from '@/components/Hero'
 import JourneyTimeline from '@/components/JourneyTimeline'
+import Projects from '@/components/Projects'
+import TechAndCommunity from '@/components/TechAndCommunity'
 import RecommendationsWall from '@/components/RecommendationsWall'
 import MiniTerminal from '@/components/MiniTerminal'
 import ContactSection from '@/components/ContactSection'
@@ -12,6 +14,8 @@ export default function Home() {
       <ThemeToggle />
       <Hero />
       <JourneyTimeline />
+      <Projects />
+      <TechAndCommunity />
       <RecommendationsWall />
       <MiniTerminal />
       <ContactSection />

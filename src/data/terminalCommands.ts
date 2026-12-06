@@ -21,7 +21,7 @@ const recommendationMap: Record<string, string> = {
 export const commandHandlers: Record<string, CommandHandler> = {
   whoami: () => [
     createOutput('Lerdi Salihi', 'normal'),
-    createOutput('Computer Science Graduate | DevOps Apprentice | Builder', 'normal'),
+    createOutput('DevOps Engineer | AWS Cloud Infrastructure | Automation & Platform Engineering', 'normal'),
     createOutput('Location: Prishtina / Remote', 'normal'),
   ],
 
@@ -93,11 +93,11 @@ export const commandHandlers: Record<string, CommandHandler> = {
       ]
     }
 
-    if (filePath === 'journey/devops.log' || (state.currentDirectory === 'journey' && fileName === 'devops.log')) {
+    if (filePath === 'journey/startup.log' || (state.currentDirectory === 'journey' && fileName === 'startup.log')) {
       return [
-        createOutput(formatLogMessage('INFO', 'Setting up Linux VMs'), 'info'),
-        createOutput(formatLogMessage('INFO', 'Securing file transfers'), 'info'),
-        createOutput(formatLogMessage('INFO', 'Configuring system services'), 'info'),
+        createOutput(formatLogMessage('INFO', 'Shipping production web apps at Bytefull'), 'info'),
+        createOutput(formatLogMessage('INFO', 'Automating delivery workflows'), 'info'),
+        createOutput(formatLogMessage('INFO', 'Monitoring with Grafana + Uptime Kuma'), 'info'),
         createOutput(formatLogMessage('SUCCESS', 'Production mindset acquired'), 'success'),
       ]
     }
@@ -107,10 +107,10 @@ export const commandHandlers: Record<string, CommandHandler> = {
       (state.currentDirectory === 'journey' && fileName === 'polymathservices.log')
     ) {
       return [
-        createOutput(formatLogMessage('INFO', 'Maintaining CI/CD pipelines'), 'info'),
-        createOutput(formatLogMessage('INFO', 'Automating infrastructure changes'), 'info'),
-        createOutput(formatLogMessage('INFO', 'Improving monitoring and alerting'), 'info'),
-        createOutput(formatLogMessage('SUCCESS', 'Shipping reliably at scale'), 'success'),
+        createOutput(formatLogMessage('INFO', 'Migrating a 400+ tenant .NET/IIS platform to AWS'), 'info'),
+        createOutput(formatLogMessage('INFO', 'Validating DR against 3h RTO / 30m RPO'), 'info'),
+        createOutput(formatLogMessage('INFO', 'Terraform/Pulumi + GitLab CI/CD + GitHub Actions'), 'info'),
+        createOutput(formatLogMessage('SUCCESS', 'Reliable delivery in production'), 'success'),
       ]
     }
 

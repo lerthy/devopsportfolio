@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { MapPin, Download, Linkedin, ArrowDown } from 'lucide-react'
+import { MapPin, Download, Linkedin, Github, ArrowDown } from 'lucide-react'
 
 export default function Hero() {
   const scrollToTimeline = () => {
@@ -97,7 +97,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Computer Science Graduate · DevOps Apprentice · Builder
+            DevOps Engineer · AWS Cloud Infrastructure · Automation & Platform Engineering
           </motion.p>
 
           {/* CTA Buttons */}
@@ -117,14 +117,25 @@ export default function Hero() {
               Start the Journey
             </motion.button>
             <motion.a
-              href="/Lerdi_final_CV.pdf"
+              href="/Lerdi_Salihi_DevOps_CV.pdf"
               download
               className="px-8 py-3 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg font-semibold flex items-center gap-2 shadow-lg hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               <Download className="w-5 h-5" />
-              Download PDF CV
+              Download CV
+            </motion.a>
+            <motion.a
+              href="https://github.com/lerthy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-semibold flex items-center gap-2 shadow-lg hover:shadow-xl transition-all"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Github className="w-5 h-5" />
+              GitHub
             </motion.a>
             <motion.a
               href="https://www.linkedin.com/in/lerdi-salihi"

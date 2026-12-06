@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Linkedin, Mail, Cloud } from 'lucide-react'
+import { Linkedin, Github, Mail, Cloud } from 'lucide-react'
 
 interface SocialNode {
   id: string
@@ -25,6 +25,15 @@ const socialNodes: SocialNode[] = [
     y: 30,
   },
   {
+    id: 'github',
+    icon: <Github className="w-6 h-6" />,
+    label: 'GitHub',
+    url: 'https://github.com/lerthy',
+    status: 'Code & projects',
+    x: 50,
+    y: 70,
+  },
+  {
     id: 'email',
     icon: <Mail className="w-6 h-6" />,
     label: 'Email',
@@ -40,7 +49,9 @@ export default function CloudNetwork() {
 
   // Calculate connection lines between nodes
   const connections = [
-    { from: socialNodes[0], to: socialNodes[1] }, // LinkedIn to Email
+    { from: socialNodes[0], to: socialNodes[2] }, // LinkedIn to Email
+    { from: socialNodes[0], to: socialNodes[1] },
+    { from: socialNodes[1], to: socialNodes[2] },
   ]
 
   return (

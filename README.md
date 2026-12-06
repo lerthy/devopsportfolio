@@ -60,7 +60,7 @@ src/
 
 - Update journey stops in `src/data/journeyData.ts`
 - Modify social links in `src/components/Hero.tsx` and `src/components/Footer.tsx`
-- Add your PDF CV to `public/cv.pdf`
+- Add your PDF CV to `public/Lerdi_Salihi_DevOps_CV.pdf`
 - Customize colors in `tailwind.config.js`
 
 ## License

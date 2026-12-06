@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Lerdi Salihi | Journey Map CV',
+  title: 'Lerdi Salihi | Lerdi Salihi | DevOps Engineer · AWS',
   description: 'Computer Science Graduate · DevOps Engineer · Builder',
 }
 
