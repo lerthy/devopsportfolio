@@ -28,13 +28,13 @@ export interface JourneyStop {
 export const journeyStops: JourneyStop[] = [
   {
     id: "prishtina",
-    title: "University of Prishtina FSHMN | BSc (2026) & Master's",
+    title: "University of Prishtina FSHMN | BSc Computer Science",
     location: "Prishtina",
-    date: "2021 - Present (BSc 2026, Master's ongoing)",
+    date: "2021 - 2026",
     icon: "graduation-cap",
     position: 10,
     content: {
-      description: "BSc Computer Science, graduated 2026; Master's studies started 2026 (coursework: Java, databases & SQL, OOP, programming fundamentals)",
+      description: "BSc Computer Science, graduated 2026 (coursework: Java, databases & SQL, OOP, programming fundamentals)",
       technologies: ["Java", "Database", "SQL", "Object-Oriented Programming", "Programming Fundamentals"],
       keyTakeaway: "This is where I learned how computers really work",
     },
@@ -111,7 +111,7 @@ export const journeyStops: JourneyStop[] = [
     location: "Polymathservices",
     date: "Jan 2026 - Present",
     icon: "server",
-    position: 85,
+    position: 82,
     content: {
       description: "Supported the phased migration of an on-premises .NET/IIS platform serving 400+ tenants to AWS; validated disaster recovery against 3-hour RTO / 30-minute RPO targets.",
       technologies: [
@@ -126,6 +126,18 @@ export const journeyStops: JourneyStop[] = [
         "CloudWatch",
       ],
       keyTakeaway: "Migration, DR, IaC and CI/CD on a live multi-tenant platform",
+    },
+  },
+  {
+    id: "masters",
+    title: "Master's Studies | University of Prishtina FSHMN",
+    location: "Prishtina",
+    date: "2026 - Present",
+    icon: "graduation-cap",
+    position: 92,
+    content: {
+      description: "Started my master's degree after graduating, alongside my DevOps work.",
+      keyTakeaway: "Going deeper on theory while building on real infrastructure experience",
     },
   },
   {

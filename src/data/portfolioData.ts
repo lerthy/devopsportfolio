@@ -53,12 +53,12 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Kubernetes & GitOps on EKS',
-    kind: 'Lab / learning',
-    problem: 'Build practical depth in Kubernetes delivery beyond the Windows/EC2 migration work.',
+    kind: 'Production',
+    problem: 'Deliver containerized workloads on Kubernetes with Git as the source of truth and nodes that scale on demand.',
     flow: ['Git repo', 'Argo CD', 'Amazon EKS', 'Karpenter nodes'],
     stack: ['Amazon EKS', 'Argo CD', 'Karpenter', 'Docker', 'Container Insights'],
     work: [
-      'Practical exposure to workloads on EKS, GitOps-based deployment with Argo CD and node scaling with Karpenter.',
+      'Worked with workloads on EKS, GitOps-based deployment with Argo CD and node provisioning/scaling with Karpenter.',
     ],
     learned: 'GitOps makes the repo the single source of truth for what is running.',
   },
