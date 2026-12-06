@@ -55,7 +55,7 @@ export const commandHandlers: Record<string, CommandHandler> = {
     }
 
     if (path === 'projects' || state.currentDirectory === 'projects') {
-      return [createOutput('appointly  teamdashboardweb  kosovari', 'normal')]
+      return [createOutput('appointly  teamdashboardweb  signaldesk  phytofusion-ai  kosovari', 'normal')]
     }
 
     if (path === 'journey' || state.currentDirectory === 'journey') {

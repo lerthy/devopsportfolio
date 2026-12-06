@@ -81,6 +81,20 @@ export const journeyStops: JourneyStop[] = [
           description: "DevOps-style dashboard with CI/CD integration",
           technologies: ["Grafana", "Uptime Kuma", "Terraform", "Docker", "AWS CICD"],
           challenges: ["CI/CD pipeline setup", "Monitoring integration"],
+          url: "https://github.com/lerthy/TeamDashboard",
+        },
+        {
+          title: "SignalDesk",
+          description: "Social-listening and reply-drafting workspace for insurance education, with a safety gate and no automatic sending",
+          technologies: ["TypeScript", "Node.js", "Groq", "Netlify", "Render"],
+          challenges: ["Enforcing safety rules at the API", "Fallback when the AI provider fails"],
+          url: "https://signaldeskdemo.netlify.app",
+        },
+        {
+          title: "PhytoFusion AI",
+          description: "In-silico platform evaluating cross-species trait transfer between medicinal plants using CRISPR scenarios (EthnoHack, Track 2)",
+          technologies: ["Python", "TypeScript", "CRISPR simulation"],
+          url: "https://github.com/lerthy/PhytoFusion-AI",
         },
         {
           title: "KosovARi",

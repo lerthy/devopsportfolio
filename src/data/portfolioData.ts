@@ -5,7 +5,7 @@ export interface ProjectCase {
   flow: string[] // sanitized architecture, left to right
   stack: string[]
   work: string[]
-  repo?: string // add GitHub URL when the sanitized/public repo exists
+  repo?: string
 }
 
 // Production items are sanitized: no internal configs, account IDs or customer information.
@@ -53,9 +53,41 @@ export const projectCases: ProjectCase[] = [
     problem: 'Deliver containerized workloads on Kubernetes with Git as the source of truth and nodes that scale on demand.',
     flow: ['Git repo', 'Argo CD', 'Amazon EKS', 'Karpenter nodes'],
     stack: ['Amazon EKS', 'Argo CD', 'Karpenter', 'Docker', 'Container Insights'],
+    repo: 'https://github.com/lerthy/argocd-demo-app',
     work: [
       'Worked with workloads on EKS, GitOps-based deployment with Argo CD and node provisioning/scaling with Karpenter.',
     ],
+  },
+  {
+    title: 'Multi-Region Team Dashboard on AWS',
+    kind: 'Lab / learning',
+    problem: 'Final DevOps apprenticeship project: ship a full-stack app on AWS with IaC, pipelines, monitoring and multi-region recovery.',
+    flow: ['Terraform', 'CodePipeline / CodeBuild', 'ECS + RDS + ElastiCache', 'CloudFront / ALB'],
+    stack: ['Terraform', 'ECS', 'RDS', 'ElastiCache', 'CloudFront', 'ALB', 'CodeBuild', 'Grafana', 'Uptime Kuma'],
+    work: [
+      'React + Node.js/Express (Prisma, PostgreSQL, Redis) application deployed with Terraform on AWS.',
+      'CI/CD with AWS CodeBuild and CodePipeline; Grafana, Uptime Kuma and CloudWatch for monitoring.',
+      'Multi-region setup for disaster recovery, with runbook, cost analysis and Well-Architected review in the repo.',
+    ],
+    repo: 'https://github.com/lerthy/TeamDashboard',
+  },
+  {
+    title: 'ECS Pipeline with Security Scanning',
+    kind: 'Lab / learning',
+    problem: 'Deploy containers on ECS through a pipeline that scans before it ships.',
+    flow: ['Commit', 'CodeBuild security scan', 'CodeBuild Terraform', 'ECS'],
+    stack: ['Terraform', 'ECS', 'CodeBuild', 'buildspec'],
+    work: ['Terraform infrastructure plus separate buildspecs for security scanning and infrastructure deployment.'],
+    repo: 'https://github.com/lerthy/ECSProject',
+  },
+  {
+    title: 'Secure RDS Behind a Bastion',
+    kind: 'Lab / learning',
+    problem: 'Run a PostgreSQL database in private subnets with controlled access.',
+    flow: ['Your IP (SSH)', 'Bastion (public subnet)', 'RDS PostgreSQL (private subnet)', 'NAT (outbound)'],
+    stack: ['Terraform modules', 'VPC', 'Security groups', 'RDS', 'NAT Gateway'],
+    work: ['Modular Terraform for a VPC with public/private subnets, SSH restricted to one IP, and database reachable only via the bastion.'],
+    repo: 'https://github.com/lerthy/ProjectAWS_Group1_terraform',
   },
   {
     title: 'Observability & Monitoring',
@@ -63,6 +95,7 @@ export const projectCases: ProjectCase[] = [
     problem: 'Detect failures early and troubleshoot with evidence.',
     flow: ['App + infra', 'CloudWatch metrics/logs', 'Alarms', 'Grafana / Uptime Kuma'],
     stack: ['CloudWatch', 'Grafana', 'Uptime Kuma', 'Container Insights'],
+    repo: 'https://github.com/lerthy/TeamDashboard',
     work: [
       'CloudWatch metrics, alarms and logs to monitor application and infrastructure health during migration and production troubleshooting.',
       'Grafana and Uptime Kuma dashboards on personal projects (TeamDashboardWeb).',
