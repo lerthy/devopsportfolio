@@ -10,16 +10,17 @@ export default function Projects() {
 
   return (
     <section id="projects" className="py-20 px-4 bg-white dark:bg-slate-900">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-3 text-slate-900 dark:text-white">Engineering Projects</h2>
         <p className="text-center text-slate-600 dark:text-slate-400 mb-12">Sanitized case studies. Open one for details.</p>
-        <div className="space-y-4">
+        <div className="grid gap-5 md:grid-cols-2 items-start">
           {projectCases.map((p, i) => {
             const isOpen = open === p.title
             return (
               <motion.article
                 key={p.title}
-                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 overflow-hidden"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
+                style={{ borderTop: `4px solid ${p.accent}`, backgroundImage: `linear-gradient(160deg, ${p.accent}14, transparent 55%)` }}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -31,16 +32,24 @@ export default function Projects() {
                   className="w-full text-left p-5 flex items-start gap-4"
                 >
                   <div className="flex-1">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                    <h3 className="text-lg font-bold" style={{ color: p.accent }}>{p.title}</h3>
                     <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{p.problem}</p>
-                    <div className="flex flex-wrap items-center gap-1 mt-3">
+                    <ol className="mt-4 space-y-0">
                       {p.flow.map((n, idx) => (
-                        <span key={n} className="flex items-center gap-1">
-                          <span className="text-xs px-2 py-1 rounded bg-[#232F3E] text-white">{n}</span>
-                          {idx < p.flow.length - 1 && <ChevronRight className="w-3 h-3 text-slate-400" />}
-                        </span>
+                        <li key={n} className="flex items-center gap-3 relative pb-2 last:pb-0">
+                          {idx < p.flow.length - 1 && (
+                            <span className="absolute left-[11px] top-6 bottom-0 w-0.5" style={{ background: `${p.accent}66` }} />
+                          )}
+                          <span
+                            className="relative z-10 w-6 h-6 shrink-0 rounded-full text-xs font-bold flex items-center justify-center text-white"
+                            style={{ background: p.accent }}
+                          >
+                            {idx + 1}
+                          </span>
+                          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{n}</span>
+                        </li>
                       ))}
-                    </div>
+                    </ol>
                   </div>
                   <ChevronDown className={`w-5 h-5 mt-1 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -60,7 +69,7 @@ export default function Projects() {
                         </ul>
                         <div className="flex flex-wrap gap-2 mb-3">
                           {p.stack.map((t) => (
-                            <span key={t} className="text-xs px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                            <span key={t} className="text-xs px-2 py-1 rounded-full font-medium" style={{ background: `${p.accent}26`, color: p.accent }}>
                               {t}
                             </span>
                           ))}

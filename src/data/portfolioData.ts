@@ -1,6 +1,7 @@
 export interface ProjectCase {
   title: string
   kind: 'Production' | 'Lab / learning'
+  accent: string // card colour
   problem: string
   flow: string[] // sanitized architecture, left to right
   stack: string[]
@@ -12,6 +13,7 @@ export interface ProjectCase {
 export const projectCases: ProjectCase[] = [
   {
     title: 'AWS Multi-Tenant Cloud Migration',
+    accent: '#FF9900',
     kind: 'Production',
     problem:
       'Move an on-premises .NET/IIS platform serving 400+ tenants to AWS in phases, without breaking application, database or shared-file dependencies.',
@@ -25,6 +27,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Disaster Recovery & Recovery Connectivity',
+    accent: '#F43F5E',
     kind: 'Production',
     problem: 'Prove the platform can be recovered within a 3-hour RTO and 30-minute RPO.',
     flow: ['Primary VPC', 'VPC peering + routes', 'Recovery VPC', 'Replicated data'],
@@ -37,6 +40,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Infrastructure as Code & CI/CD',
+    accent: '#8B5CF6',
     kind: 'Production',
     problem: 'Make infrastructure repeatable and every change validated before it ships.',
     flow: ['Git push', 'GitLab CI / GitHub Actions', 'Scan + validate', 'Terraform / Pulumi apply'],
@@ -49,6 +53,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Kubernetes & GitOps on EKS',
+    accent: '#06B6D4',
     kind: 'Production',
     problem: 'Deliver containerized workloads on Kubernetes with Git as the source of truth and nodes that scale on demand.',
     flow: ['Git repo', 'Argo CD', 'Amazon EKS', 'Karpenter nodes'],
@@ -60,6 +65,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Multi-Region Team Dashboard on AWS',
+    accent: '#3B82F6',
     kind: 'Lab / learning',
     problem: 'Final DevOps apprenticeship project: ship a full-stack app on AWS with IaC, pipelines, monitoring and multi-region recovery.',
     flow: ['Terraform', 'CodePipeline / CodeBuild', 'ECS + RDS + ElastiCache', 'CloudFront / ALB'],
@@ -73,6 +79,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'ECS Pipeline with Security Scanning',
+    accent: '#EC4899',
     kind: 'Lab / learning',
     problem: 'Deploy containers on ECS through a pipeline that scans before it ships.',
     flow: ['Commit', 'CodeBuild security scan', 'CodeBuild Terraform', 'ECS'],
@@ -82,6 +89,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Secure RDS Behind a Bastion',
+    accent: '#EAB308',
     kind: 'Lab / learning',
     problem: 'Run a PostgreSQL database in private subnets with controlled access.',
     flow: ['Your IP (SSH)', 'Bastion (public subnet)', 'RDS PostgreSQL (private subnet)', 'NAT (outbound)'],
@@ -91,6 +99,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     title: 'Observability & Monitoring',
+    accent: '#10B981',
     kind: 'Production',
     problem: 'Detect failures early and troubleshoot with evidence.',
     flow: ['App + infra', 'CloudWatch metrics/logs', 'Alarms', 'Grafana / Uptime Kuma'],
